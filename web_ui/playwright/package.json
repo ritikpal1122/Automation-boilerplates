@@ -1,0 +1,14 @@
+{
+  "name": "web-ui-playwright",
+  "private": true,
+  "version": "0.2.0",
+  "scripts": {
+    "test": "playwright test",
+    "install:browsers": "playwright install --with-deps",
+    "codegen": "playwright codegen $BASE_URL",
+    "trace": "playwright show-trace test-results/**/trace.zip || true"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.47.2"
+  }
+}

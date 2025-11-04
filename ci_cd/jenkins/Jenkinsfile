@@ -1,0 +1,50 @@
+pipeline {
+  agent any
+  stages {
+    stage('Selenium') {
+      agent { label 'python' }
+      steps {
+        dir('web_ui/selenium') {
+          sh 'python -m pip install -r requirements.txt'
+          sh 'pytest -q'
+        }
+      }
+    }
+    stage('Playwright') {
+      agent { label 'node' }
+      steps {
+        dir('web_ui/playwright') {
+          sh 'npm install'
+          sh 'npx playwright install --with-deps'
+          sh 'npm test'
+        }
+      }
+    }
+    stage('Cypress') {
+      agent { label 'node' }
+      steps {
+        dir('web_ui/cypress') {
+          sh 'npm install'
+          sh 'npx cypress run'
+        }
+      }
+    }
+    stage('API PyTest Requests') {
+      agent { label 'python' }
+      steps {
+        dir('api/pytest_requests') {
+          sh 'python -m pip install -r requirements.txt'
+          sh 'pytest -q'
+        }
+      }
+    }
+    stage('REST Assured') {
+      agent { label 'java' }
+      steps {
+        dir('api/rest_assured') {
+          sh 'mvn -B test'
+        }
+      }
+    }
+  }
+}

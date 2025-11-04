@@ -1,0 +1,13 @@
+name: Mobile (Appium)
+on: [push, pull_request]
+jobs:
+  appium:
+    runs-on: ubuntu-latest
+    if: false  # Requires real device/emulator; enable and configure as needed
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r mobile/appium/requirements.txt
+      - run: pytest -q
